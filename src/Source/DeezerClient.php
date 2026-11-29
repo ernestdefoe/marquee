@@ -34,6 +34,7 @@ class DeezerClient
         if (isset($data['error'])) {
             $code = (int) ($data['error']['code'] ?? 0);
             $message = 'Deezer error '.$code.' on '.$path;
+
             throw in_array($code, self::OUTAGE_CODES, true)
                 ? new SourceException($message, 0, new RuntimeException($message))
                 : new SourceException($message);

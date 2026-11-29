@@ -75,6 +75,7 @@ class MediaRepository
             if ($media) {
                 return $media;
             }
+
             throw $e;
         }
 
@@ -178,6 +179,7 @@ class MediaRepository
             if ($season) {
                 return $season;
             }
+
             throw $e;
         }
 

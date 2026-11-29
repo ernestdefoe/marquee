@@ -48,6 +48,7 @@ class TmdbClient
             if ($e->getResponse()->getStatusCode() !== 429) {
                 throw new SourceException('TMDB refused: '.$path);
             }
+
             throw new SourceException('TMDB rate limited: '.$path, 0, $e);
         } catch (GuzzleException $e) {
             throw new SourceException('TMDB request failed: '.$path, 0, $e);

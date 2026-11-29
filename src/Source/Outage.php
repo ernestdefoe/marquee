@@ -36,6 +36,7 @@ class Outage
             if ($e->getPrevious() !== null) {
                 $this->cache->put($this->key($kind), true, self::SECONDS);
             }
+
             throw $e;
         }
     }

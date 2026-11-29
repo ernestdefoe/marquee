@@ -18,7 +18,7 @@ class IgdbGames implements Source
      * because IGDB files real games as bundles too (UFO 50, Collection of
      * SaGa, Mass Effect Legendary Edition); rank() keeps store bundles under
      * the games. (IGDB kept the old `category` enum values when it moved them
-     * to the game_types table.)
+     * to the game_types table.).
      */
     public const GAME_TYPES = '(0,1,2,3,4,8,9,10,11)';
 

@@ -149,6 +149,7 @@ class Bridge
             if ($e->getCode() === 404) {
                 return [];
             }
+
             throw new RuntimeException('Wikimedia request failed: '.$e->getCode(), 0, $e);
         }
 
