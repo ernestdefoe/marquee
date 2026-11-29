@@ -22,6 +22,7 @@ import {
   showSourceLink,
   gameBackdrop,
   backdropColor,
+  imageBackdropColor,
   backdropTagColor,
   hexColor,
 } from '../util';
@@ -470,8 +471,9 @@ export default class MediaHero extends Component {
     const backdrop = own === 'none' ? null : own || s.backdrop;
     // Without an image: the admin's colour, the tag's if chosen (as Flarum's own
     // header), or the forum's banner colour (as the welcome banner).
+    // With one: the admin's colour behind it, if set, else the card's usual near-black.
     const color = backdrop
-      ? null
+      ? imageBackdropColor()
       : backdropColor() ||
         (backdropTagColor() && (tags || []).map((tag) => tag.color()).find(Boolean)) ||
         hexColor(getComputedStyle(document.body).getPropertyValue('--hero-bg').trim());
@@ -482,7 +484,8 @@ export default class MediaHero extends Component {
           'MarqueeHero--episode': ep,
           'MarqueeHero--renamed': renamed,
           'MarqueeHero--backdrop': !!backdrop,
-          'MarqueeHero--color': !!color,
+          'MarqueeHero--color': !!color && !backdrop,
+          'MarqueeHero--imageColor': !!color && !!backdrop,
           'MarqueeHero--light': !!color && !isDark(color),
         })}
         style={color ? { '--marquee-bg': color } : undefined}

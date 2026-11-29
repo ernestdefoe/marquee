@@ -128,6 +128,8 @@ export const showSourceLink = () => app.forum.attribute('marqueeSourceLink') !==
 export const gameBackdrop = () => app.forum.attribute('marqueeGameBackdrop') || 'artwork_screenshot';
 /** The colour of a card with no background image; null = its tag's or the forum's banner colour. */
 export const backdropColor = () => app.forum.attribute('marqueeBackdropColor') || null;
+/** The colour behind a card that has a background image; null = the card's usual near-black. */
+export const imageBackdropColor = () => app.forum.attribute('marqueeImageBackdropColor') || null;
 export const backdropTagColor = () => !!app.forum.attribute('marqueeBackdropTagColor');
 
 /** A CSS colour (a theme's custom property, say) as #rrggbb, or null when it isn't an opaque one. */

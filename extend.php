@@ -90,6 +90,7 @@ return [
         ->default(Settings::TITLE_YEAR, true)
         ->default(Settings::GAME_BACKDROP, 'artwork_screenshot')
         ->default(Settings::BACKDROP_COLOR, '')
+        ->default('ernestdefoe-marquee.image_backdrop_color', '')
         ->default(Settings::BACKDROP_TAG_COLOR, false)
         ->default(Settings::DOCK, true)
         ->default(Settings::DOCK_ICON, '')

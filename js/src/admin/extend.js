@@ -173,6 +173,15 @@ export default [
     )
     .setting(
       () => ({
+        setting: 'ernestdefoe-marquee.image_backdrop_color',
+        type: 'color-preview',
+        label: t('image_backdrop_color_label'),
+        help: t('image_backdrop_color_help'),
+      }),
+      81
+    )
+    .setting(
+      () => ({
         setting: 'ernestdefoe-marquee.backdrop_tag_color',
         type: 'boolean',
         label: t('backdrop_tag_color_label'),

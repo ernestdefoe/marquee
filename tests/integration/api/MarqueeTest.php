@@ -722,6 +722,7 @@ class MarqueeTest extends TestCase
         $forum = $this->forumAttributes();
         $this->assertSame('artwork_screenshot', $forum['marqueeGameBackdrop']);
         $this->assertNull($forum['marqueeBackdropColor']);
+        $this->assertNull($forum['marqueeImageBackdropColor'], 'image cards keep their near-black');
         $this->assertFalse($forum['marqueeBackdropTagColor']);
     }
 
@@ -730,10 +731,12 @@ class MarqueeTest extends TestCase
     {
         $this->setting(Settings::GAME_BACKDROP, 'none');
         $this->setting(Settings::BACKDROP_COLOR, '#C0392B');
+        $this->setting(Settings::IMAGE_BACKDROP_COLOR, '#1E3A5F');
 
         $forum = $this->forumAttributes();
         $this->assertSame('none', $forum['marqueeGameBackdrop']);
         $this->assertSame('#c0392b', $forum['marqueeBackdropColor']);
+        $this->assertSame('#1e3a5f', $forum['marqueeImageBackdropColor']);
     }
 
     #[Test]
@@ -741,10 +744,12 @@ class MarqueeTest extends TestCase
     {
         $this->setting(Settings::GAME_BACKDROP, 'sideways');
         $this->setting(Settings::BACKDROP_COLOR, 'red; background: url(x)');
+        $this->setting(Settings::IMAGE_BACKDROP_COLOR, '#000; background: url(x)');
 
         $forum = $this->forumAttributes();
         $this->assertSame('artwork_screenshot', $forum['marqueeGameBackdrop']);
         $this->assertNull($forum['marqueeBackdropColor']);
+        $this->assertNull($forum['marqueeImageBackdropColor']);
     }
 
     private function uploadBackdrop(int $as, int $discussion = 1, ?int $media = null)
