@@ -132,6 +132,21 @@ export const backdropColor = () => app.forum.attribute('marqueeBackdropColor') |
 export const imageBackdropColor = () => app.forum.attribute('marqueeImageBackdropColor') || null;
 export const backdropTagColor = () => !!app.forum.attribute('marqueeBackdropTagColor');
 
+/**
+ * The colour a card takes from its discussion's tags: the first coloured tag, a
+ * top-level one first (as Skylight's discussion page). When the tags carry more
+ * than one colour, `chosen` (the admin's card colour) instead, so no single tag
+ * stands for all of them; without one, the first tag's after all.
+ */
+export const tagColor = (tags, chosen) => {
+  const colored = (tags || []).filter((tag) => tag && tag.color());
+  if (!colored.length) return null;
+
+  if (chosen && new Set(colored.map((tag) => String(tag.color()).toLowerCase())).size > 1) return chosen;
+
+  return (colored.find((tag) => !tag.isChild()) || colored[0]).color();
+};
+
 /** A CSS colour (a theme's custom property, say) as #rrggbb, or null when it isn't an opaque one. */
 export const hexColor = (value) => {
   const ctx = (hexColor.ctx ||= document.createElement('canvas').getContext('2d'));

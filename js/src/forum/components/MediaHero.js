@@ -24,6 +24,7 @@ import {
   backdropColor,
   imageBackdropColor,
   backdropTagColor,
+  tagColor,
   hexColor,
 } from '../util';
 import { loadSeason, primeSeason } from '../api';
@@ -469,14 +470,14 @@ export default class MediaHero extends Component {
     // Each title on the card may have its own background (uploaded, or none).
     const own = (discussion.attribute('marqueeBackdrops') || {})[media.id()];
     const backdrop = own === 'none' ? null : own || s.backdrop;
-    // Without an image: the admin's colour, the tag's if chosen (as Flarum's own
-    // header), or the forum's banner colour (as the welcome banner).
-    // With one: the admin's colour behind it, if set, else the card's usual near-black.
-    const color = backdrop
-      ? imageBackdropColor()
-      : backdropColor() ||
-        (backdropTagColor() && (tags || []).map((tag) => tag.color()).find(Boolean)) ||
-        hexColor(getComputedStyle(document.body).getPropertyValue('--hero-bg').trim());
+    // The admin's colour for cards with or without an image, unless cards take
+    // their tag's colour. Without an image and without either: the forum's banner
+    // colour (as the welcome banner). With one: the card's usual near-black.
+    const chosen = backdrop ? imageBackdropColor() : backdropColor();
+    const color =
+      (backdropTagColor() && tagColor(tags, chosen)) ||
+      chosen ||
+      (backdrop ? null : hexColor(getComputedStyle(document.body).getPropertyValue('--hero-bg').trim()));
 
     return (
       <header

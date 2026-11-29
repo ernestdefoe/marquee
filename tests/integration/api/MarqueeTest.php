@@ -727,6 +727,28 @@ class MarqueeTest extends TestCase
     }
 
     #[Test]
+    public function tag_coloured_cards_switch_off_only_where_a_card_colour_kept_them_from_showing(): void
+    {
+        $migration = require __DIR__.'/../../../migrations/2026_11_29_000001_tag_colored_cards_keep_their_look.php';
+        $schema = $this->app()->getContainer()->make(\Illuminate\Database\ConnectionInterface::class)->getSchemaBuilder();
+        $settings = $this->app()->getContainer()->make(\Flarum\Settings\SettingsRepositoryInterface::class);
+        $run = function (string $tag, string $color) use ($migration, $schema, $settings): string {
+            $settings->set(Settings::BACKDROP_TAG_COLOR, $tag);
+            $settings->set(Settings::BACKDROP_COLOR, $color);
+            $migration['up']($schema);
+
+            return (string) $schema->getConnection()->table('settings')->where('key', Settings::BACKDROP_TAG_COLOR)->value('value');
+        };
+
+        // On with a card colour: it never showed, so it goes off.
+        $this->assertSame('0', $run('1', '#c0392b'));
+        // On without one: the tag colour showed, and still does.
+        $this->assertSame('1', $run('1', ''));
+        // Off stays off.
+        $this->assertSame('0', $run('0', '#c0392b'));
+    }
+
+    #[Test]
     public function the_background_choice_and_colour_reach_the_forum(): void
     {
         $this->setting(Settings::GAME_BACKDROP, 'none');
