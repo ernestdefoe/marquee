@@ -1556,6 +1556,39 @@
   }
 }
 
+// Light mode: the theme's dark text needs the wash, the image doesn't. On a
+// wide screen the wash stays strong behind the text only: the column most of it
+// sits in (::after, out to --mq-col) and the few rows that reach right across
+// the card (::before, from --mq-band-top to --mq-band-bottom); the rest of the
+// image keeps its colour. Both are measured on the card (utils/textBand.js);
+// until they are, the whole image is washed. On a narrower screen the text
+// covers the image, so the wash is even. Each text box keeps at least 4.5:1 over
+// bright, busy art (Wlork, ernestdefoe.online d/135 post 63). Dark mode keeps
+// the even wash above.
+html:not([data-theme^="dark"]) .Hero.DiscussionHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero--theme {
+  .MarqueeHero-backdrop::after {
+    background: ~"color-mix(in srgb, var(--mq-base) 62%, transparent)";
+  }
+
+  @media (min-width: 992px) {
+    .MarqueeHero-backdrop {
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(90deg, transparent var(--mq-col, 0%), ~"color-mix(in srgb, var(--mq-base) 12%, transparent)" calc(var(--mq-col, 0%) + 4%), ~"color-mix(in srgb, var(--mq-base) 34%, transparent)" calc(var(--mq-col, 0%) + 8%), ~"color-mix(in srgb, var(--mq-base) 56%, transparent)" calc(var(--mq-col, 0%) + 12%), ~"color-mix(in srgb, var(--mq-base) 70%, transparent)" calc(var(--mq-col, 0%) + 16%), ~"color-mix(in srgb, var(--mq-base) 78%, transparent)" calc(var(--mq-col, 0%) + 20%), ~"color-mix(in srgb, var(--mq-base) 72%, transparent)" 100%);
+        -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--mq-band-top, 0px) - 170px), #000 calc(var(--mq-band-top, 0px) - 10px), #000 calc(var(--mq-band-bottom, 100%) + 10px), transparent calc(var(--mq-band-bottom, 100%) + 170px));
+        mask-image: linear-gradient(180deg, transparent calc(var(--mq-band-top, 0px) - 170px), #000 calc(var(--mq-band-top, 0px) - 10px), #000 calc(var(--mq-band-bottom, 100%) + 10px), transparent calc(var(--mq-band-bottom, 100%) + 170px));
+      }
+
+      &::after {
+        background: linear-gradient(90deg, ~"color-mix(in srgb, var(--mq-base) 90%, transparent)" 0%, ~"color-mix(in srgb, var(--mq-base) 86%, transparent)" 40%, ~"color-mix(in srgb, var(--mq-base) 82%, transparent)" var(--mq-col, 100%), ~"color-mix(in srgb, var(--mq-base) 76%, transparent)" calc(var(--mq-col, 100%) + 4%), ~"color-mix(in srgb, var(--mq-base) 66%, transparent)" calc(var(--mq-col, 100%) + 8%), ~"color-mix(in srgb, var(--mq-base) 53%, transparent)" calc(var(--mq-col, 100%) + 12%), ~"color-mix(in srgb, var(--mq-base) 40%, transparent)" calc(var(--mq-col, 100%) + 16%), ~"color-mix(in srgb, var(--mq-base) 28%, transparent)" calc(var(--mq-col, 100%) + 20%), ~"color-mix(in srgb, var(--mq-base) 19%, transparent)" calc(var(--mq-col, 100%) + 24%), ~"color-mix(in srgb, var(--mq-base) 13%, transparent)" calc(var(--mq-col, 100%) + 28%), ~"color-mix(in srgb, var(--mq-base) 10%, transparent)" 100%);
+      }
+    }
+  }
+}
+
 // Edit this card: the linked title, its related titles and its background.
 .MarqueeHero-edit.Button {
   position: absolute;
