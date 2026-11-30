@@ -126,9 +126,9 @@ export const showScores = () => app.forum.attribute('marqueeScores') !== false;
 export const showSourceLink = () => app.forum.attribute('marqueeSourceLink') !== false;
 /** A game card's background: artwork_screenshot | artwork | none. */
 export const gameBackdrop = () => app.forum.attribute('marqueeGameBackdrop') || 'artwork_screenshot';
-/** The colour of a card with no background image; null = its tag's or the forum's banner colour. */
+/** The colour of a card with no background image; null = the forum's colour. */
 export const backdropColor = () => app.forum.attribute('marqueeBackdropColor') || null;
-/** The colour behind a card that has a background image; null = the forum's banner colour. */
+/** The colour behind a card that has a background image; null = the forum's colour. */
 export const imageBackdropColor = () => app.forum.attribute('marqueeImageBackdropColor') || null;
 export const backdropTagColor = () => !!app.forum.attribute('marqueeBackdropTagColor');
 
@@ -145,6 +145,21 @@ export const tagColor = (tags, chosen) => {
   if (chosen && new Set(colored.map((tag) => String(tag.color()).toLowerCase())).size > 1) return chosen;
 
   return (colored.find((tag) => !tag.isChild()) || colored[0]).color();
+};
+
+/**
+ * The forum's own colour: its banner's (as the welcome banner), or when a theme
+ * makes that see-through (Skylight), the theme's accent, then the primary
+ * colour. Skylight's base accent comes first, so its tag tint on a discussion
+ * page doesn't stand in for the forum's colour (Wlork, ernestdefoe.online d/135 post 57).
+ */
+export const forumColor = () => {
+  const css = getComputedStyle(document.body);
+  const dark = (document.documentElement.dataset.theme || '').startsWith('dark');
+  return ['--hero-bg', dark ? '--sky-accent-dark' : '--sky-accent', '--primary-color'].reduce(
+    (found, name) => found || hexColor(css.getPropertyValue(name).trim()),
+    null
+  );
 };
 
 /** A CSS colour (a theme's custom property, say) as #rrggbb, or null when it isn't an opaque one. */
