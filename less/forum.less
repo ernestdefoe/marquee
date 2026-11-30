@@ -1,11 +1,16 @@
 // ---- Discussion hero -------------------------------------------------------
 // Always dark: the text sits on a darkened backdrop in both light and dark mode.
 .MarqueeHero {
+  // The card's colours: light on dark, or the theme's (MarqueeHero--theme).
+  --mq-ink: #f2f0eb;
+  --mq-strong: #fff;
+  --mq-base: #0b0d11;
+  --mq-deep: rgba(0, 0, 0, 0.35);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: #f2f0eb;
-  background: #0b0d11;
+  color: var(--mq-ink);
+  background: var(--mq-base);
   padding: 36px 0 32px;
   text-align: left;
 
@@ -24,8 +29,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(8, 10, 14, 0.94) 0%, rgba(8, 10, 14, 0.82) 42%, rgba(8, 10, 14, 0.5) 100%),
-        linear-gradient(0deg, #0b0d11 0%, transparent 40%);
+        linear-gradient(90deg, ~"color-mix(in srgb, var(--mq-base) 94%, transparent)" 0%, ~"color-mix(in srgb, var(--mq-base) 82%, transparent)" 42%, ~"color-mix(in srgb, var(--mq-base) 50%, transparent)" 100%),
+        linear-gradient(0deg, var(--mq-base) 0%, transparent 40%);
     }
   }
 
@@ -42,7 +47,7 @@
     object-fit: cover;
     border-radius: 8px;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
-    background: rgba(255, 255, 255, 0.06);
+    background: ~"color-mix(in srgb, var(--mq-strong) 6%, transparent)";
   }
 
   &-body {
@@ -59,7 +64,7 @@
   }
 
   .DiscussionHero-title {
-    color: #fff;
+    color: var(--mq-strong);
     font-size: 32px;
     line-height: 1.15;
     margin: 0 0 6px;
@@ -107,7 +112,7 @@
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: conic-gradient(var(--ring) calc(var(--v) * 1%), rgba(255, 255, 255, 0.16) 0);
+    background: conic-gradient(var(--ring) calc(var(--v) * 1%), ~"color-mix(in srgb, var(--mq-strong) 16%, transparent)" 0);
 
     b {
       width: 44px;
@@ -115,7 +120,7 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: #0b0d11;
+      background: var(--mq-base);
       font-size: 15px;
       font-variant-numeric: tabular-nums;
     }
@@ -143,7 +148,7 @@
     list-style: none;
 
     li {
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid ~"color-mix(in srgb, var(--mq-strong) 28%, transparent)";
       border-radius: 999px;
       padding: 2px 10px;
       font-size: 12px;
@@ -151,9 +156,9 @@
 
     // The version label (Expansion, Remake…): filled, so it reads apart from the platforms.
     .MarqueeHero-type {
-      border-color: #f2f0eb;
-      background: #f2f0eb;
-      color: #0b0d11;
+      border-color: var(--mq-ink);
+      background: var(--mq-ink);
+      color: var(--mq-base);
       font-weight: 600;
     }
   }
@@ -209,7 +214,7 @@
       border-radius: 50%;
       object-fit: cover;
       object-position: center 20%;
-      background: rgba(255, 255, 255, 0.12);
+      background: ~"color-mix(in srgb, var(--mq-strong) 12%, transparent)";
     }
 
     b {
@@ -229,8 +234,8 @@
     gap: 8px;
 
     .Button:not(.Button--primary) {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      background: ~"color-mix(in srgb, var(--mq-strong) 12%, transparent)";
+      color: var(--mq-strong);
     }
   }
 
@@ -256,8 +261,8 @@
 
       &::after {
         background:
-          linear-gradient(90deg, rgba(8, 10, 14, 0.85) 0%, rgba(8, 10, 14, 0.55) 55%, rgba(8, 10, 14, 0.4) 100%),
-          linear-gradient(0deg, #0b0d11 0%, transparent 40%);
+          linear-gradient(90deg, ~"color-mix(in srgb, var(--mq-base) 85%, transparent)" 0%, ~"color-mix(in srgb, var(--mq-base) 55%, transparent)" 55%, ~"color-mix(in srgb, var(--mq-base) 40%, transparent)" 100%),
+          linear-gradient(0deg, var(--mq-base) 0%, transparent 40%);
       }
     }
   }
@@ -268,7 +273,7 @@
   @media (max-width: 991px) {
     &-backdrop {
       &::after {
-        background: linear-gradient(180deg, rgba(8, 10, 14, 0.05) 0%, rgba(8, 10, 14, 0.35) 45%, #0b0d11 100%);
+        background: linear-gradient(180deg, ~"color-mix(in srgb, var(--mq-base) 5%, transparent)" 0%, ~"color-mix(in srgb, var(--mq-base) 35%, transparent)" 45%, var(--mq-base) 100%);
       }
     }
   }
@@ -524,8 +529,8 @@
 // title). The card is always dark, so its base colours must win, and only an
 // !important at this weight outranks a theme's !important.
 .Hero.DiscussionHero.MarqueeHero.MarqueeHero.MarqueeHero {
-  background: #0b0d11 !important;
-  color: #f2f0eb !important;
+  background: var(--mq-base) !important;
+  color: var(--mq-ink) !important;
   text-align: left;
   border: 0;
   margin-bottom: 28px;
@@ -535,7 +540,7 @@
   }
 
   .DiscussionHero-title {
-    color: #fff !important;
+    color: var(--mq-strong) !important;
     font-size: 32px;
     font-weight: 700;
     text-align: left;
@@ -548,7 +553,7 @@
 
   // A renamed discussion's own title, above the work's.
   .MarqueeHero-headline {
-    color: #fff;
+    color: var(--mq-strong);
     opacity: 0.85;
     font-size: 17px;
     font-weight: 600;
@@ -591,9 +596,9 @@
   align-items: baseline;
   gap: 6px;
   padding: 5px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid ~"color-mix(in srgb, var(--mq-strong) 22%, transparent)";
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: ~"color-mix(in srgb, var(--mq-strong) 8%, transparent)";
   color: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -607,13 +612,13 @@
 
   &:hover,
   &:focus-visible {
-    background: rgba(255, 255, 255, 0.18);
+    background: ~"color-mix(in srgb, var(--mq-strong) 18%, transparent)";
   }
 
   &[aria-pressed='true'] {
-    background: #f2f0eb;
-    border-color: #f2f0eb;
-    color: #0b0d11;
+    background: var(--mq-ink);
+    border-color: var(--mq-ink);
+    color: var(--mq-base);
     cursor: default;
   }
 }
@@ -651,7 +656,7 @@
   gap: 6px;
   padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: ~"color-mix(in srgb, var(--mq-strong) 14%, transparent)";
   font-size: 12px;
   font-weight: 600;
 }
@@ -690,21 +695,21 @@
     align-items: center;
     gap: 10px;
     padding: 6px 14px 6px 6px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid ~"color-mix(in srgb, var(--mq-strong) 18%, transparent)";
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
+    background: ~"color-mix(in srgb, var(--mq-strong) 6%, transparent)";
     transition: background 0.15s, border-color 0.15s;
 
     &:hover,
     &.active {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.45);
+      background: ~"color-mix(in srgb, var(--mq-strong) 14%, transparent)";
+      border-color: ~"color-mix(in srgb, var(--mq-strong) 45%, transparent)";
     }
 
     // The season this discussion is about.
     &.linked {
-      border-color: #fff;
-      box-shadow: inset 0 0 0 1px #fff;
+      border-color: var(--mq-strong);
+      box-shadow: inset 0 0 0 1px var(--mq-strong);
     }
 
     img {
@@ -734,7 +739,7 @@
     max-height: 340px;
     overflow-y: auto;
     border-radius: 8px;
-    background: rgba(0, 0, 0, 0.35);
+    background: var(--mq-deep);
   }
 
   &-episode {
@@ -749,13 +754,13 @@
     background: transparent;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: ~"color-mix(in srgb, var(--mq-strong) 10%, transparent)";
     }
 
     // The episode this discussion is about.
     &.current {
-      background: rgba(255, 255, 255, 0.16);
-      box-shadow: inset 3px 0 0 #fff;
+      background: ~"color-mix(in srgb, var(--mq-strong) 16%, transparent)";
+      box-shadow: inset 3px 0 0 var(--mq-strong);
     }
 
     img {
@@ -763,7 +768,7 @@
       aspect-ratio: ~"16 / 9";
       object-fit: cover;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08);
+      background: ~"color-mix(in srgb, var(--mq-strong) 8%, transparent)";
     }
 
     b {
@@ -1097,7 +1102,7 @@
     aspect-ratio: ~"16 / 9";
     object-fit: cover;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08);
+    background: ~"color-mix(in srgb, var(--mq-strong) 8%, transparent)";
   }
 
   @media (max-width: 767px) {
@@ -1367,7 +1372,7 @@
   max-height: 360px;
   overflow-y: auto;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--mq-deep);
 
   li {
     display: flex;
@@ -1376,7 +1381,7 @@
     padding: 7px 14px;
 
     & + li {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid ~"color-mix(in srgb, var(--mq-strong) 6%, transparent)";
     }
   }
 
@@ -1408,7 +1413,7 @@
   flex: none;
   padding: 0 4px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.25);
+  background: ~"color-mix(in srgb, var(--mq-strong) 25%, transparent)";
   font-size: 10px;
   font-weight: 700;
   text-decoration: none;
@@ -1431,7 +1436,7 @@
 .MarqueeHero-shots,
 .MarqueeHero-cast {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  scrollbar-color: ~"color-mix(in srgb, var(--mq-strong) 35%, transparent)" transparent;
 
   &::-webkit-scrollbar {
     height: 6px;
@@ -1443,7 +1448,7 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
+    background: ~"color-mix(in srgb, var(--mq-strong) 30%, transparent)";
     border-radius: 3px;
   }
 }
@@ -1462,7 +1467,7 @@
   .Button--link {
     padding: 0;
     height: auto;
-    color: #fff;
+    color: var(--mq-strong);
     text-decoration: underline;
   }
 
@@ -1499,7 +1504,7 @@
     mask-image: linear-gradient(0deg, transparent 0%, #000 40%);
 
     &::after {
-      background: linear-gradient(90deg, rgba(8, 10, 14, 0.94) 0%, rgba(8, 10, 14, 0.82) 42%, rgba(8, 10, 14, 0.5) 100%);
+      background: linear-gradient(90deg, ~"color-mix(in srgb, var(--mq-base) 94%, transparent)" 0%, ~"color-mix(in srgb, var(--mq-base) 82%, transparent)" 42%, ~"color-mix(in srgb, var(--mq-base) 50%, transparent)" 100%);
     }
 
     // Desktop: the image already fades in from the left; it fades out at the bottom too.
@@ -1510,7 +1515,42 @@
       mask-composite: intersect;
 
       &::after {
-        background: linear-gradient(90deg, rgba(8, 10, 14, 0.85) 0%, rgba(8, 10, 14, 0.55) 55%, rgba(8, 10, 14, 0.4) 100%);
+        background: linear-gradient(90deg, ~"color-mix(in srgb, var(--mq-base) 85%, transparent)" 0%, ~"color-mix(in srgb, var(--mq-base) 55%, transparent)" 55%, ~"color-mix(in srgb, var(--mq-base) 40%, transparent)" 100%);
+      }
+    }
+  }
+}
+
+// ---- A theme with a see-through banner (Skylight, Broadsheet, Duskline) -----
+// With no card colour set, the card looks like the theme's own header: no
+// background of its own and the theme's text colours, in light and dark mode.
+// A background image fades out into the page, under a wash of the page's
+// colour strong enough for the theme's text to stay readable over it.
+.Hero.DiscussionHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero--theme {
+  --mq-ink: var(--hero-color, var(--text-color));
+  --mq-strong: var(--heading-color, var(--mq-ink));
+  --mq-base: var(--body-bg);
+  --mq-deep: ~"color-mix(in srgb, var(--mq-strong) 5%, transparent)";
+  background: transparent !important;
+
+  .MarqueeHero-backdrop {
+    -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 40%);
+    mask-image: linear-gradient(0deg, transparent 0%, #000 40%);
+
+    &::after {
+      background: linear-gradient(90deg, ~"color-mix(in srgb, var(--mq-base) 94%, transparent)" 0%, ~"color-mix(in srgb, var(--mq-base) 86%, transparent)" 50%, ~"color-mix(in srgb, var(--mq-base) 70%, transparent)" 100%);
+    }
+
+    @media (min-width: 992px) {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(0deg, transparent 0%, #000 40%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(0deg, transparent 0%, #000 40%);
+      mask-composite: intersect;
+    }
+
+    @media (max-width: 991px) {
+      &::after {
+        background: ~"color-mix(in srgb, var(--mq-base) 72%, transparent)";
       }
     }
   }

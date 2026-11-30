@@ -38,7 +38,7 @@ ernestdefoe-marquee:
       artwork: Artwork only
       none: No background image
     backdrop_color_label: Card color without a background image
-    backdrop_color_help: Used by any card that has no background image. Leave it empty to use the forum's color, which is its banner color, or the theme's accent when the banner has none (Skylight).
+    backdrop_color_help: Used by any card that has no background image. Leave it empty to use the forum's banner color, or the primary color; under a theme whose banner is see-through (Skylight, Duskline) the card then looks like the theme's own header.
     image_backdrop_color_label: Card color behind a background image
     image_backdrop_color_help: Shown below and beside a card's background image. Leave it empty to use the forum's color, as above; enter #0b0d11 for the near-black of earlier versions. Light colors are darkened so the card's text stays readable.
     backdrop_tag_color_label: Color cards by the discussion's tag

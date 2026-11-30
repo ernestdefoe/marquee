@@ -26,6 +26,7 @@ import {
   backdropTagColor,
   tagColor,
   forumColor,
+  clearBanner,
 } from '../util';
 import { loadSeason, primeSeason } from '../api';
 import { startDiscussion } from '../utils/startDiscussion';
@@ -471,9 +472,11 @@ export default class MediaHero extends Component {
     const own = (discussion.attribute('marqueeBackdrops') || {})[media.id()];
     const backdrop = own === 'none' ? null : own || s.backdrop;
     // The admin's colour for cards with or without an image, or else the forum's
-    // own (see forumColor), unless cards take their tag's colour (Wlork,
-    // ernestdefoe.online d/135 posts 53 and 57).
-    const chosen = (backdrop ? imageBackdropColor() : backdropColor()) || forumColor();
+    // own, unless cards take their tag's colour. Under a theme whose banner is
+    // see-through, a card with neither looks like the theme's header instead
+    // (Wlork, ernestdefoe.online d/135 posts 53, 57 and 60).
+    const clear = clearBanner();
+    const chosen = (backdrop ? imageBackdropColor() : backdropColor()) || (clear ? null : forumColor());
     const color = (backdropTagColor() && tagColor(tags, chosen)) || chosen;
 
     return (
@@ -485,6 +488,7 @@ export default class MediaHero extends Component {
           'MarqueeHero--color': !!color && !backdrop,
           'MarqueeHero--imageColor': !!color && !!backdrop,
           'MarqueeHero--light': !!color && !isDark(color),
+          'MarqueeHero--theme': !color && clear,
         })}
         style={color ? { '--marquee-bg': color } : undefined}
       >

@@ -126,9 +126,9 @@ export const showScores = () => app.forum.attribute('marqueeScores') !== false;
 export const showSourceLink = () => app.forum.attribute('marqueeSourceLink') !== false;
 /** A game card's background: artwork_screenshot | artwork | none. */
 export const gameBackdrop = () => app.forum.attribute('marqueeGameBackdrop') || 'artwork_screenshot';
-/** The colour of a card with no background image; null = the forum's colour. */
+/** The colour of a card with no background image; null = the forum's colour, or the theme's look. */
 export const backdropColor = () => app.forum.attribute('marqueeBackdropColor') || null;
-/** The colour behind a card that has a background image; null = the forum's colour. */
+/** The colour behind a card that has a background image; null = the forum's colour, or the theme's look. */
 export const imageBackdropColor = () => app.forum.attribute('marqueeImageBackdropColor') || null;
 export const backdropTagColor = () => !!app.forum.attribute('marqueeBackdropTagColor');
 
@@ -136,30 +136,33 @@ export const backdropTagColor = () => !!app.forum.attribute('marqueeBackdropTagC
  * The colour a card takes from its discussion's tags: the first coloured tag, a
  * top-level one first (as Skylight's discussion page). When the tags carry more
  * than one colour, `chosen` (the admin's card colour, or the forum's) instead, so
- * no single tag stands for all of them; without one, the first tag's after all.
+ * no single tag stands for all of them.
  */
 export const tagColor = (tags, chosen) => {
   const colored = (tags || []).filter((tag) => tag && tag.color());
   if (!colored.length) return null;
 
-  if (chosen && new Set(colored.map((tag) => String(tag.color()).toLowerCase())).size > 1) return chosen;
+  if (new Set(colored.map((tag) => String(tag.color()).toLowerCase())).size > 1) return chosen;
 
   return (colored.find((tag) => !tag.isChild()) || colored[0]).color();
 };
 
-/**
- * The forum's own colour: its banner's (as the welcome banner), or when a theme
- * makes that see-through (Skylight), the theme's accent, then the primary
- * colour. Skylight's base accent comes first, so its tag tint on a discussion
- * page doesn't stand in for the forum's colour (Wlork, ernestdefoe.online d/135 post 57).
- */
+/** The forum's banner colour (as the welcome banner), else its primary colour. */
 export const forumColor = () => {
   const css = getComputedStyle(document.body);
-  const dark = (document.documentElement.dataset.theme || '').startsWith('dark');
-  return ['--hero-bg', dark ? '--sky-accent-dark' : '--sky-accent', '--primary-color'].reduce(
-    (found, name) => found || hexColor(css.getPropertyValue(name).trim()),
-    null
-  );
+  return hexColor(css.getPropertyValue('--hero-bg').trim()) || hexColor(css.getPropertyValue('--primary-color').trim());
+};
+
+/**
+ * Whether the theme's banner is see-through (Skylight, Broadsheet, Duskline):
+ * a card without a colour of its own then looks like the theme's header, its
+ * text in the theme's colours (Wlork, ernestdefoe.online d/135 post 60).
+ */
+export const clearBanner = () => {
+  const ctx = (hexColor.ctx ||= document.createElement('canvas').getContext('2d'));
+  ctx.fillStyle = '#010203';
+  ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--hero-bg').trim() || '#010203';
+  return /^rgba\(.*, 0\)$/.test(ctx.fillStyle);
 };
 
 /** A CSS colour (a theme's custom property, say) as #rrggbb, or null when it isn't an opaque one. */

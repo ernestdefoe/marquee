@@ -38,7 +38,7 @@ ernestdefoe-marquee:
       artwork: L'illustration seulement
       none: Aucune image d'arrière-plan
     backdrop_color_label: Couleur des fiches sans image d'arrière-plan
-    backdrop_color_help: Utilisée par toute fiche sans image d'arrière-plan. Laissez vide pour utiliser la couleur du forum, celle de sa bannière, ou l'accent du thème quand la bannière n'en a pas (Skylight).
+    backdrop_color_help: Utilisée par toute fiche sans image d'arrière-plan. Laissez vide pour utiliser la couleur de la bannière du forum, ou sa couleur principale ; avec un thème à bannière transparente (Skylight, Duskline), la fiche prend alors l'aspect de l'en-tête du thème.
     image_backdrop_color_label: Couleur des fiches derrière une image d'arrière-plan
     image_backdrop_color_help: Visible sous et à côté de l'image d'arrière-plan d'une fiche. Laissez vide pour utiliser la couleur du forum, comme ci-dessus ; saisissez #0b0d11 pour le noir des versions précédentes. Les couleurs claires sont assombries pour que le texte de la fiche reste lisible.
     backdrop_tag_color_label: Colorer les fiches selon l'étiquette de la discussion
