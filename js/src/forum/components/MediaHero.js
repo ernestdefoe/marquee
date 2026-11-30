@@ -470,14 +470,13 @@ export default class MediaHero extends Component {
     // Each title on the card may have its own background (uploaded, or none).
     const own = (discussion.attribute('marqueeBackdrops') || {})[media.id()];
     const backdrop = own === 'none' ? null : own || s.backdrop;
-    // The admin's colour for cards with or without an image, unless cards take
-    // their tag's colour. Without an image and without either: the forum's banner
-    // colour (as the welcome banner). With one: the card's usual near-black.
-    const chosen = backdrop ? imageBackdropColor() : backdropColor();
-    const color =
-      (backdropTagColor() && tagColor(tags, chosen)) ||
-      chosen ||
-      (backdrop ? null : hexColor(getComputedStyle(document.body).getPropertyValue('--hero-bg').trim()));
+    // The admin's colour for cards with or without an image, or else the forum's
+    // banner colour (as the welcome banner), unless cards take their tag's colour.
+    // When even that can't be read (a theme's gradient), an image card keeps its
+    // near-black (Wlork, ernestdefoe.online d/135 post 53).
+    const chosen =
+      (backdrop ? imageBackdropColor() : backdropColor()) || hexColor(getComputedStyle(document.body).getPropertyValue('--hero-bg').trim());
+    const color = (backdropTagColor() && tagColor(tags, chosen)) || chosen;
 
     return (
       <header

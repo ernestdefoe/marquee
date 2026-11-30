@@ -40,9 +40,9 @@ ernestdefoe-marquee:
     backdrop_color_label: Couleur des fiches sans image d'arrière-plan
     backdrop_color_help: Utilisée par toute fiche sans image d'arrière-plan. Laissez vide pour utiliser la couleur de la bannière du forum, comme la bannière d'accueil.
     image_backdrop_color_label: Couleur des fiches derrière une image d'arrière-plan
-    image_backdrop_color_help: Visible sous et à côté de l'image d'arrière-plan d'une fiche. Laissez vide pour le noir habituel. Les couleurs claires sont assombries pour que le texte de la fiche reste lisible.
+    image_backdrop_color_help: Visible sous et à côté de l'image d'arrière-plan d'une fiche. Laissez vide pour utiliser la couleur de la bannière du forum ; saisissez #0b0d11 pour le noir des versions précédentes. Les couleurs claires sont assombries pour que le texte de la fiche reste lisible.
     backdrop_tag_color_label: Colorer les fiches selon l'étiquette de la discussion
-    backdrop_tag_color_help: Une fiche prend la couleur de l'étiquette de sa discussion, avec ou sans image d'arrière-plan (la première étiquette colorée, une étiquette principale d'abord). Si ses étiquettes ont des couleurs différentes, ou aucune, elle utilise la couleur de fiche choisie ci-dessus. Elle est assombrie comme ces couleurs pour que le texte reste lisible.
+    backdrop_tag_color_help: Une fiche prend la couleur de l'étiquette de sa discussion, avec ou sans image d'arrière-plan (la première étiquette colorée, une étiquette principale d'abord). Si ses étiquettes ont des couleurs différentes, ou aucune, elle utilise la couleur de fiche ci-dessus, ou celle de la bannière du forum si elle est vide. Elle est assombrie comme ces couleurs pour que le texte reste lisible.
     tags_label: Quelles étiquettes utilisent quelle source
     tags_help: "Quand quelqu'un ouvre une discussion sous l'une de ces étiquettes, le champ du titre cherche dans cette source et la discussion affiche la fiche du titre dans son en-tête. Les autres étiquettes gardent l'éditeur habituel."
     source_none: Discussion normale

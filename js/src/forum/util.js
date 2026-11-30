@@ -128,15 +128,15 @@ export const showSourceLink = () => app.forum.attribute('marqueeSourceLink') !==
 export const gameBackdrop = () => app.forum.attribute('marqueeGameBackdrop') || 'artwork_screenshot';
 /** The colour of a card with no background image; null = its tag's or the forum's banner colour. */
 export const backdropColor = () => app.forum.attribute('marqueeBackdropColor') || null;
-/** The colour behind a card that has a background image; null = the card's usual near-black. */
+/** The colour behind a card that has a background image; null = the forum's banner colour. */
 export const imageBackdropColor = () => app.forum.attribute('marqueeImageBackdropColor') || null;
 export const backdropTagColor = () => !!app.forum.attribute('marqueeBackdropTagColor');
 
 /**
  * The colour a card takes from its discussion's tags: the first coloured tag, a
  * top-level one first (as Skylight's discussion page). When the tags carry more
- * than one colour, `chosen` (the admin's card colour) instead, so no single tag
- * stands for all of them; without one, the first tag's after all.
+ * than one colour, `chosen` (the admin's card colour, or the forum's) instead, so
+ * no single tag stands for all of them; without one, the first tag's after all.
  */
 export const tagColor = (tags, chosen) => {
   const colored = (tags || []).filter((tag) => tag && tag.color());
