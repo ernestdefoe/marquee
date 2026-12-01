@@ -33,7 +33,7 @@ import { startDiscussion } from '../utils/startDiscussion';
 import Button from 'flarum/common/components/Button';
 import isDark from 'flarum/common/utils/isDark';
 import LinkModal from './LinkModal';
-import { measureTextBand } from '../utils/textBand';
+import { measureWash } from '../utils/wash';
 
 // The admin can hide every score and rating (on by default).
 const ring = (value, label, kind) =>
@@ -316,19 +316,18 @@ export default class MediaHero extends Component {
    * The buttons under the card. Other extensions add to it: each gets the
    * discussion, the linked media and what this card is about (season, episode).
    */
-  // In light mode a theme-look card's image is lifted only behind its text; the
-  // mask is measured again whenever the card's size changes (a narrower window,
-  // a season list opening).
+  // A theme-look card's wash is measured from its image and text, again
+  // whenever the card's size changes (a narrower window, a season list opening).
   oncreate(vnode) {
     super.oncreate(vnode);
     if (typeof ResizeObserver === 'undefined') return;
-    this.textBand = new ResizeObserver(() => measureTextBand(this.element));
-    this.textBand.observe(this.element);
+    this.washObserver = new ResizeObserver(() => measureWash(this.element));
+    this.washObserver.observe(this.element);
   }
 
   onremove(vnode) {
     super.onremove(vnode);
-    this.textBand?.disconnect();
+    this.washObserver?.disconnect();
   }
 
   actionItems() {
