@@ -316,8 +316,9 @@ export default class MediaHero extends Component {
    * The buttons under the card. Other extensions add to it: each gets the
    * discussion, the linked media and what this card is about (season, episode).
    */
-  // A theme-look card's image is washed only behind its text; the band moves
-  // whenever the card's size does (a narrower window, a season list opening).
+  // In light mode a theme-look card's image is lifted only behind its text; the
+  // mask is measured again whenever the card's size changes (a narrower window,
+  // a season list opening).
   oncreate(vnode) {
     super.oncreate(vnode);
     if (typeof ResizeObserver === 'undefined') return;

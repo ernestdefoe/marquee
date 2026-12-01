@@ -1556,35 +1556,44 @@
   }
 }
 
-// Light mode: the theme's dark text needs the wash, the image doesn't. On a
-// wide screen the wash stays strong behind the text only: the column most of it
-// sits in (::after, out to --mq-col) and the few rows that reach right across
-// the card (::before, from --mq-band-top to --mq-band-bottom); the rest of the
-// image keeps its colour. Both are measured on the card (utils/textBand.js);
-// until they are, the whole image is washed. On a narrower screen the text
-// covers the image, so the wash is even. Each text box keeps at least 4.5:1 over
-// bright, busy art (Wlork, ernestdefoe.online d/135 post 63). Dark mode keeps
-// the even wash above.
+// Light mode: the theme's dark text needs a light enough background, the image
+// doesn't. A wash of the page's colour would fog all of the image to get there
+// (Wlork, ernestdefoe.online d/135 post 66). Instead the image is lifted only
+// where it is darker than the text needs (--mq-floor, blended with `lighten`),
+// so its bright parts keep their own colours and detail, as the dark wash keeps
+// them in dark mode. The floor follows the text: a set step lighter than the
+// card's text colour (OKLCH), so a lighter text such as Duskline's gets a
+// lighter floor. The lift stays behind the text: --mq-lift, a soft-edged mask
+// around its rows, is measured on the card (utils/textBand.js); until it is,
+// all of the image is lifted. Muted text fades less than in dark mode: a faded
+// dark text lets the image show through it. Every text box keeps at least
+// 4.5:1 over bright, busy art. Dark mode keeps the even wash above.
 html:not([data-theme^="dark"]) .Hero.DiscussionHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero--theme {
-  .MarqueeHero-backdrop::after {
-    background: ~"color-mix(in srgb, var(--mq-base) 62%, transparent)";
+  --mq-floor: ~"color-mix(in srgb, var(--mq-base) 72%, var(--mq-ink))";
+
+  @supports (color: oklch(from red l c h)) {
+    --mq-floor: ~"oklch(from var(--mq-ink) max(calc(l + 0.47), 0.7) calc(c * 0.3) h)";
   }
 
-  @media (min-width: 992px) {
-    .MarqueeHero-backdrop {
-      &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        background: linear-gradient(90deg, transparent var(--mq-col, 0%), ~"color-mix(in srgb, var(--mq-base) 12%, transparent)" calc(var(--mq-col, 0%) + 4%), ~"color-mix(in srgb, var(--mq-base) 34%, transparent)" calc(var(--mq-col, 0%) + 8%), ~"color-mix(in srgb, var(--mq-base) 56%, transparent)" calc(var(--mq-col, 0%) + 12%), ~"color-mix(in srgb, var(--mq-base) 70%, transparent)" calc(var(--mq-col, 0%) + 16%), ~"color-mix(in srgb, var(--mq-base) 78%, transparent)" calc(var(--mq-col, 0%) + 20%), ~"color-mix(in srgb, var(--mq-base) 72%, transparent)" 100%);
-        -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--mq-band-top, 0px) - 170px), #000 calc(var(--mq-band-top, 0px) - 10px), #000 calc(var(--mq-band-bottom, 100%) + 10px), transparent calc(var(--mq-band-bottom, 100%) + 170px));
-        mask-image: linear-gradient(180deg, transparent calc(var(--mq-band-top, 0px) - 170px), #000 calc(var(--mq-band-top, 0px) - 10px), #000 calc(var(--mq-band-bottom, 100%) + 10px), transparent calc(var(--mq-band-bottom, 100%) + 170px));
-      }
+  :is(.MarqueeHero-meta, .MarqueeHero-scoreLabel, .MarqueeHero-tagline, .MarqueeHero-credits dt, .MarqueeHero-cast span, .MarqueeHero-attribution, .MarqueeHero-headline, .MarqueeHero-seriesItem small, .MarqueeHero-sectionTitle, .MarqueeHero-ttb dt, .MarqueeHero-fans, .MarqueeSeasons-season small, .MarqueeSeasons-episode em, .MarqueeSeasons-episode small, .MarqueeSeasons-overview, .MarqueeSeasons-failed, .MarqueeTracks em, .MarqueeTracks time, .MarqueeTracks small) {
+    opacity: 0.9;
+  }
 
-      &::after {
-        background: linear-gradient(90deg, ~"color-mix(in srgb, var(--mq-base) 90%, transparent)" 0%, ~"color-mix(in srgb, var(--mq-base) 86%, transparent)" 40%, ~"color-mix(in srgb, var(--mq-base) 82%, transparent)" var(--mq-col, 100%), ~"color-mix(in srgb, var(--mq-base) 76%, transparent)" calc(var(--mq-col, 100%) + 4%), ~"color-mix(in srgb, var(--mq-base) 66%, transparent)" calc(var(--mq-col, 100%) + 8%), ~"color-mix(in srgb, var(--mq-base) 53%, transparent)" calc(var(--mq-col, 100%) + 12%), ~"color-mix(in srgb, var(--mq-base) 40%, transparent)" calc(var(--mq-col, 100%) + 16%), ~"color-mix(in srgb, var(--mq-base) 28%, transparent)" calc(var(--mq-col, 100%) + 20%), ~"color-mix(in srgb, var(--mq-base) 19%, transparent)" calc(var(--mq-col, 100%) + 24%), ~"color-mix(in srgb, var(--mq-base) 13%, transparent)" calc(var(--mq-col, 100%) + 28%), ~"color-mix(in srgb, var(--mq-base) 10%, transparent)" 100%);
-      }
+  .MarqueeHero-meta li + li::before,
+  .MarqueeHero-overview--missing > p:first-child {
+    opacity: 1;
+  }
+
+  .MarqueeHero-backdrop {
+    isolation: isolate;
+
+    &::after {
+      background: var(--mq-floor);
+      mix-blend-mode: lighten;
+      -webkit-mask-image: var(--mq-lift, none);
+      mask-image: var(--mq-lift, none);
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
     }
   }
 }

@@ -1,16 +1,15 @@
 /**
  * Where a theme-look card's text runs over its background image, so light mode
- * can wash the image only there and leave the rest of it crisp (Wlork,
- * ernestdefoe.online d/135 post 63). On a wide screen most text sits in a left
- * column; only a few rows (chips, credits) reach right across the image. Three
- * custom properties on the image describe that: --mq-band-top and
- * --mq-band-bottom, the rows reaching past REACH of the card's width, and
- * --mq-col, how far right the rest of the text goes. Without them (before the
- * first measure) the CSS washes the whole image, which is safe. Text low enough
- * that the image has faded out under it (FADED of its height) doesn't count.
+ * can lift the image only there and leave the rest of it untouched (Wlork,
+ * ernestdefoe.online d/135 posts 63 and 66). Each line of the card's text gets
+ * a rectangle from the card's left edge to its rightmost word; together,
+ * padded and blurred, they make a soft-edged mask (--mq-lift on the image).
+ * The padding is wide enough that every word sits where the mask is solid.
+ * Without it (before the first measure) the CSS lifts the whole image, which
+ * is safe.
  */
-const REACH = 0.7;
-const FADED = 0.85;
+const BLUR = 14; // px, the mask's soft edge
+const PAD = 3 * BLUR; // the mask is solid this far around each word
 
 /** The boxes of the card's words themselves (a heading's box spans the card). */
 function textBoxes(card) {
@@ -20,7 +19,7 @@ function textBoxes(card) {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (!node.textContent.trim() || node.parentElement.closest('.MarqueeHero-shots, .MarqueeHero-poster')) continue;
     range.selectNodeContents(node);
-    boxes.push(range.getBoundingClientRect());
+    boxes.push(...range.getClientRects());
   }
   return boxes;
 }
@@ -29,18 +28,35 @@ export function measureTextBand(card) {
   const backdrop = card.querySelector('.MarqueeHero-backdrop');
   if (!backdrop || !card.classList.contains('MarqueeHero--theme')) return;
 
-  const box = card.getBoundingClientRect();
   const image = backdrop.getBoundingClientRect();
-  const texts = textBoxes(card)
-    .filter((r) => r.width && r.height && r.top - image.top < image.height * FADED)
-    .map((r) => ({ top: r.top - image.top, bottom: r.bottom - image.top, right: r.right - box.left }));
+  const width = Math.round(image.width);
+  const height = Math.round(image.height);
+  if (!width || !height) return;
 
-  const far = texts.filter((r) => r.right > box.width * REACH);
-  const top = far.length ? Math.min(...far.map((r) => r.top)) : -1e4;
-  const bottom = far.length ? Math.max(...far.map((r) => r.bottom)) : -1e4;
-  const col = Math.max(0, ...texts.filter((r) => r.bottom < top || r.top > bottom).map((r) => r.right));
+  const rows = textBoxes(card)
+    .filter((r) => r.width && r.height && r.top < image.bottom && r.bottom > image.top)
+    .map((r) => ({ top: r.top - image.top - PAD, bottom: r.bottom - image.top + PAD, right: r.right - image.left + PAD }))
+    .sort((a, b) => a.top - b.top);
 
-  backdrop.style.setProperty('--mq-band-top', `${Math.floor(top)}px`);
-  backdrop.style.setProperty('--mq-band-bottom', `${Math.ceil(bottom)}px`);
-  backdrop.style.setProperty('--mq-col', `${Math.ceil((col / box.width) * 100)}%`);
+  // Words on the same line (starting above the middle of the last line) become
+  // one row, out to the rightmost of them.
+  const lines = [];
+  for (const row of rows) {
+    const last = lines[lines.length - 1];
+    if (last && row.top + PAD < (last.top + last.bottom) / 2) {
+      last.bottom = Math.max(last.bottom, row.bottom);
+      last.right = Math.max(last.right, row.right);
+    } else lines.push({ ...row });
+  }
+
+  const edge = 4 * BLUR; // the filter's room past the image, so its edges stay solid
+  const rects = lines
+    .map((r) => `<rect x="${-edge}" y="${Math.floor(r.top)}" width="${Math.ceil(r.right + edge)}" height="${Math.ceil(r.bottom - r.top)}"/>`)
+    .join('');
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+    `<filter id="b" filterUnits="userSpaceOnUse" x="${-edge}" y="${-edge}" width="${width + 2 * edge}" height="${height + 2 * edge}">` +
+    `<feGaussianBlur stdDeviation="${BLUR}"/></filter><g filter="url(#b)">${rects}</g></svg>`;
+
+  backdrop.style.setProperty('--mq-lift', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
 }
