@@ -174,9 +174,9 @@ function paint(card, backdrop, sample) {
 
 /**
  * Measure again for the card's current image and size. The sample loads once
- * per image; a resize repaints a moment after it settles.
+ * per image; a resize repaints a moment after it settles, `now` at once.
  */
-export function measureWash(card) {
+export function measureWash(card, now = false) {
   const backdrop = card.querySelector('.MarqueeHero-backdrop');
   if (!backdrop || !card.classList.contains('MarqueeHero--theme')) return;
   const src = /url\(["']?(.+?)["']?\)/.exec(backdrop.style.backgroundImage)?.[1];
@@ -194,8 +194,7 @@ export function measureWash(card) {
       .catch(() => null);
   }
 
-  clearTimeout(backdrop.marqueeWashTimer);
-  backdrop.marqueeWashTimer = setTimeout(() => {
+  const run = () =>
     backdrop.marqueeWashSample.then((sample) => {
       if (!sample || backdrop.marqueeWashSrc !== src) return;
       try {
@@ -205,5 +204,47 @@ export function measureWash(card) {
         backdrop.style.removeProperty('--mq-wash');
       }
     });
-  }, 120);
+
+  clearTimeout(backdrop.marqueeWashTimer);
+  if (now) run();
+  else backdrop.marqueeWashTimer = setTimeout(run, 120);
+}
+
+/** The colours a wash is drawn for, which light and dark mode change. */
+const colors = (card) => {
+  const style = getComputedStyle(card);
+  return `${style.getPropertyValue('--mq-base')}|${style.color}`;
+};
+
+/**
+ * Keep a card's wash measured: when the card's size changes (a narrower window,
+ * a season list opening), and when light and dark mode switch (Wlork,
+ * ernestdefoe.online d/135 post 74). Themes switch by changing attributes on
+ * <html> or <body>, or follow the system setting; the wash is drawn again from
+ * the image already read, in the same task, so no frame shows the old colours.
+ * Returns a function that stops watching.
+ */
+export function watchWash(card) {
+  const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => measureWash(card));
+  resize?.observe(card);
+
+  let drawnFor = colors(card);
+  const recolor = () => {
+    const now = colors(card);
+    if (now === drawnFor) return;
+    drawnFor = now;
+    measureWash(card, true);
+  };
+  const attributes = new MutationObserver(recolor);
+  attributes.observe(document.documentElement, { attributes: true });
+  attributes.observe(document.body, { attributes: true });
+  const system = window.matchMedia?.('(prefers-color-scheme: dark)');
+  system?.addEventListener?.('change', recolor);
+
+  return () => {
+    resize?.disconnect();
+    attributes.disconnect();
+    system?.removeEventListener?.('change', recolor);
+    clearTimeout(card.querySelector('.MarqueeHero-backdrop')?.marqueeWashTimer);
+  };
 }
