@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Api;
+namespace ErnestDefoe\Marquee\Api;
 
 use Flarum\Foundation\AbstractImageValidator;
 

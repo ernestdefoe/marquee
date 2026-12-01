@@ -1,12 +1,12 @@
 <?php
 
-use Ernestdefoe\Marquee\Api;
-use Ernestdefoe\Marquee\Backdrops;
-use Ernestdefoe\Marquee\Console;
-use Ernestdefoe\Marquee\Formatter;
-use Ernestdefoe\Marquee\Media;
-use Ernestdefoe\Marquee\MediaRepository;
-use Ernestdefoe\Marquee\Settings;
+use ErnestDefoe\Marquee\Api;
+use ErnestDefoe\Marquee\Backdrops;
+use ErnestDefoe\Marquee\Console;
+use ErnestDefoe\Marquee\Formatter;
+use ErnestDefoe\Marquee\Media;
+use ErnestDefoe\Marquee\MediaRepository;
+use ErnestDefoe\Marquee\Settings;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Resource\ForumResource;

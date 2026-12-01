@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Api;
+namespace ErnestDefoe\Marquee\Api;
 
-use Ernestdefoe\Marquee\Backdrops;
-use Ernestdefoe\Marquee\Media;
-use Ernestdefoe\Marquee\MediaRepository;
-use Ernestdefoe\Marquee\Season;
-use Ernestdefoe\Marquee\Source\SourceException;
-use Ernestdefoe\Marquee\Source\Sources;
+use ErnestDefoe\Marquee\Backdrops;
+use ErnestDefoe\Marquee\Media;
+use ErnestDefoe\Marquee\MediaRepository;
+use ErnestDefoe\Marquee\Season;
+use ErnestDefoe\Marquee\Source\SourceException;
+use ErnestDefoe\Marquee\Source\Sources;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Schema;

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Translation;
+namespace ErnestDefoe\Marquee\Translation;
 
-use Ernestdefoe\Marquee\Settings;
-use Ernestdefoe\Marquee\Source\DataLanguage;
+use ErnestDefoe\Marquee\Settings;
+use ErnestDefoe\Marquee\Source\DataLanguage;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Psr\Log\LoggerInterface;
 use RuntimeException;

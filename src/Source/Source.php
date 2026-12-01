@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Source;
+namespace ErnestDefoe\Marquee\Source;
 
 /**
  * Somewhere titles of one kind come from. Results and details are normalised

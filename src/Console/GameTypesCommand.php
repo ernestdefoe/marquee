@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Console;
+namespace ErnestDefoe\Marquee\Console;
 
-use Ernestdefoe\Marquee\Media;
-use Ernestdefoe\Marquee\Source\IgdbClient;
-use Ernestdefoe\Marquee\Source\IgdbGames;
-use Ernestdefoe\Marquee\Source\SourceException;
+use ErnestDefoe\Marquee\Media;
+use ErnestDefoe\Marquee\Source\IgdbClient;
+use ErnestDefoe\Marquee\Source\IgdbGames;
+use ErnestDefoe\Marquee\Source\SourceException;
 use Flarum\Console\AbstractCommand;
 
 /**

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Formatter;
+namespace ErnestDefoe\Marquee\Formatter;
 
 use s9e\TextFormatter\Configurator;
 

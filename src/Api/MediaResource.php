@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Api;
+namespace ErnestDefoe\Marquee\Api;
 
-use Ernestdefoe\Marquee\Media;
-use Ernestdefoe\Marquee\Source\DataLanguage;
-use Ernestdefoe\Marquee\Wikimedia\Bridge;
+use ErnestDefoe\Marquee\Media;
+use ErnestDefoe\Marquee\Source\DataLanguage;
+use ErnestDefoe\Marquee\Wikimedia\Bridge;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\AbstractDatabaseResource;
 use Flarum\Api\Resource\DiscussionResource;

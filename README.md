@@ -126,7 +126,7 @@ extend(MediaHero.prototype, 'actionItems', function (items) {
 posterUrl(media.poster(), 'w185');
 ```
 
-Linked titles are the `marquee-media` resource (`Ernestdefoe\Marquee\Media` on the server), so a companion can relate its own records to them and add fields with `Extend\ApiResource(MediaResource::class)`. Require `ernestdefoe/marquee` in your `composer.json` so Flarum loads Marquee first.
+Linked titles are the `marquee-media` resource (`ErnestDefoe\Marquee\Media` on the server), so a companion can relate its own records to them and add fields with `Extend\ApiResource(MediaResource::class)`. Require `ernestdefoe/marquee` in your `composer.json` so Flarum loads Marquee first.
 
 ## Data, attribution and licensing
 

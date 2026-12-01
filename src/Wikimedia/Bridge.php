@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Wikimedia;
+namespace ErnestDefoe\Marquee\Wikimedia;
 
 use Flarum\Http\UrlGenerator;
 use GuzzleHttp\Client;

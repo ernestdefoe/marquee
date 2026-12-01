@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Translation;
+namespace ErnestDefoe\Marquee\Translation;
 
-use Ernestdefoe\Marquee\Source\DataLanguage;
-use Ernestdefoe\Marquee\Wikimedia\Bridge;
+use ErnestDefoe\Marquee\Source\DataLanguage;
+use ErnestDefoe\Marquee\Wikimedia\Bridge;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 

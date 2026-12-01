@@ -1,21 +1,21 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Tests\integration\api;
+namespace ErnestDefoe\Marquee\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Marquee\Media;
-use Ernestdefoe\Marquee\MediaRepository;
-use Ernestdefoe\Marquee\Season;
-use Ernestdefoe\Marquee\Settings;
-use Ernestdefoe\Marquee\Source\DataLanguage;
-use Ernestdefoe\Marquee\Source\DeezerAlbums;
-use Ernestdefoe\Marquee\Source\DeezerClient;
-use Ernestdefoe\Marquee\Source\IgdbGames;
-use Ernestdefoe\Marquee\Source\OpenLibraryBooks;
-use Ernestdefoe\Marquee\Source\OpenLibraryClient;
-use Ernestdefoe\Marquee\Source\TmdbClient;
-use Ernestdefoe\Marquee\Translation\DeepL;
-use Ernestdefoe\Marquee\Translation\Translator;
+use ErnestDefoe\Marquee\Media;
+use ErnestDefoe\Marquee\MediaRepository;
+use ErnestDefoe\Marquee\Season;
+use ErnestDefoe\Marquee\Settings;
+use ErnestDefoe\Marquee\Source\DataLanguage;
+use ErnestDefoe\Marquee\Source\DeezerAlbums;
+use ErnestDefoe\Marquee\Source\DeezerClient;
+use ErnestDefoe\Marquee\Source\IgdbGames;
+use ErnestDefoe\Marquee\Source\OpenLibraryBooks;
+use ErnestDefoe\Marquee\Source\OpenLibraryClient;
+use ErnestDefoe\Marquee\Source\TmdbClient;
+use ErnestDefoe\Marquee\Translation\DeepL;
+use ErnestDefoe\Marquee\Translation\Translator;
 use Flarum\Discussion\Discussion;
 use Flarum\Formatter\Formatter;
 use Flarum\Tags\Tag;
@@ -347,7 +347,7 @@ class MarqueeTest extends TestCase
         // saving straight away stores it again. Both found no row, so the second
         // insert broke the unique key and the save failed with a database error.
         $c = $this->app()->getContainer();
-        $movies = new class($c->make(TmdbClient::class)) extends \Ernestdefoe\Marquee\Source\TmdbMovies {
+        $movies = new class($c->make(TmdbClient::class)) extends \ErnestDefoe\Marquee\Source\TmdbMovies {
             public function details(string $id): array
             {
                 // The other request stores the title while this one waits on TMDB.
@@ -356,8 +356,8 @@ class MarqueeTest extends TestCase
                 return ['title' => 'Pragmata', 'year' => 2026, 'poster' => '/p.jpg'];
             }
         };
-        $c->instance(\Ernestdefoe\Marquee\Source\TmdbMovies::class, $movies);
-        $c->forgetInstance(\Ernestdefoe\Marquee\Source\Sources::class);
+        $c->instance(\ErnestDefoe\Marquee\Source\TmdbMovies::class, $movies);
+        $c->forgetInstance(\ErnestDefoe\Marquee\Source\Sources::class);
         $c->forgetInstance(MediaRepository::class);
 
         $media = $c->make(MediaRepository::class)->resolve('movie', '999');
@@ -578,7 +578,7 @@ class MarqueeTest extends TestCase
     #[Test]
     public function book_ids_are_checked_before_any_request(): void
     {
-        $this->expectException(\Ernestdefoe\Marquee\Source\SourceException::class);
+        $this->expectException(\ErnestDefoe\Marquee\Source\SourceException::class);
         $this->app()->getContainer()->make(OpenLibraryBooks::class)->details('../../admin');
     }
 
@@ -616,7 +616,7 @@ class MarqueeTest extends TestCase
             }
         };
         $c = $this->app()->getContainer();
-        $translator = new Translator($deepl, $c->make(\Ernestdefoe\Marquee\Source\DataLanguage::class), $c->make(\Flarum\Settings\SettingsRepositoryInterface::class), new \Psr\Log\NullLogger());
+        $translator = new Translator($deepl, $c->make(\ErnestDefoe\Marquee\Source\DataLanguage::class), $c->make(\Flarum\Settings\SettingsRepositoryInterface::class), new \Psr\Log\NullLogger());
 
         $game = ['title' => 'Hades', 'overview' => 'Defy the god of the dead.', 'genres' => ['Role-playing (RPG)', ''], 'modes' => ['Single player'], 'platforms' => ['PC']];
         $fr = $translator->apply('game', $game, null);

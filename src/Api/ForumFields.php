@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Api;
+namespace ErnestDefoe\Marquee\Api;
 
-use Ernestdefoe\Marquee\Backdrops;
-use Ernestdefoe\Marquee\Settings;
-use Ernestdefoe\Marquee\Source\Sources;
+use ErnestDefoe\Marquee\Backdrops;
+use ErnestDefoe\Marquee\Settings;
+use ErnestDefoe\Marquee\Source\Sources;
 use Flarum\Api\Schema;
 use Flarum\Settings\SettingsRepositoryInterface;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Source;
+namespace ErnestDefoe\Marquee\Source;
 
 /**
  * Games from IGDB. Image fields hold `igdb:{image_id}`; the client builds the

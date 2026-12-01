@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Tests\integration;
+namespace ErnestDefoe\Marquee\Tests\integration;
 
-use Ernestdefoe\Marquee\Source\IgdbGames;
+use ErnestDefoe\Marquee\Source\IgdbGames;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 

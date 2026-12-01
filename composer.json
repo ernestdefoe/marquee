@@ -30,12 +30,13 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Marquee\\": "src/"
-        }
+            "ErnestDefoe\\Marquee\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Marquee\\Tests\\": "tests/"
+            "ErnestDefoe\\Marquee\\Tests\\": "tests/"
         }
     },
     "require-dev": {

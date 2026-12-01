@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Api;
+namespace ErnestDefoe\Marquee\Api;
 
-use Ernestdefoe\Marquee\Media;
-use Ernestdefoe\Marquee\MediaRepository;
-use Ernestdefoe\Marquee\Source\SourceException;
+use ErnestDefoe\Marquee\Media;
+use ErnestDefoe\Marquee\MediaRepository;
+use ErnestDefoe\Marquee\Source\SourceException;
 use Flarum\Http\RequestUtil;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\JsonResponse;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Source;
+namespace ErnestDefoe\Marquee\Source;
 
 class TmdbShows implements SeasonSource
 {

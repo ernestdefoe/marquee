@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Source;
+namespace ErnestDefoe\Marquee\Source;
 
 /** A source whose titles have seasons and episodes. */
 interface SeasonSource extends Source

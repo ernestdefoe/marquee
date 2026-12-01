@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Console;
+namespace ErnestDefoe\Marquee\Console;
 
 use Carbon\Carbon;
-use Ernestdefoe\Marquee\Media;
-use Ernestdefoe\Marquee\MediaRepository;
+use ErnestDefoe\Marquee\Media;
+use ErnestDefoe\Marquee\MediaRepository;
 use Flarum\Console\AbstractCommand;
 use Symfony\Component\Console\Input\InputOption;
 

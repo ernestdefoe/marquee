@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Source;
+namespace ErnestDefoe\Marquee\Source;
 
 /** Albums from Deezer. No key: always available. */
 class DeezerAlbums implements Source

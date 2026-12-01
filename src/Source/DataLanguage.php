@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Source;
+namespace ErnestDefoe\Marquee\Source;
 
-use Ernestdefoe\Marquee\Settings;
+use ErnestDefoe\Marquee\Settings;
 use Flarum\Settings\SettingsRepositoryInterface;
 
 /**

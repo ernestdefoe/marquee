@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Console;
+namespace ErnestDefoe\Marquee\Console;
 
-use Ernestdefoe\Marquee\MediaRepository;
+use ErnestDefoe\Marquee\MediaRepository;
 use Flarum\Console\AbstractCommand;
 
 /**

@@ -1,16 +1,16 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Tests\integration\api;
+namespace ErnestDefoe\Marquee\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Marquee\Console\DescribeCommand;
-use Ernestdefoe\Marquee\Later;
-use Ernestdefoe\Marquee\Media;
-use Ernestdefoe\Marquee\MediaRepository;
-use Ernestdefoe\Marquee\Settings;
-use Ernestdefoe\Marquee\Source\IgdbGames;
-use Ernestdefoe\Marquee\Translation\DeepL;
-use Ernestdefoe\Marquee\Wikimedia\Bridge;
+use ErnestDefoe\Marquee\Console\DescribeCommand;
+use ErnestDefoe\Marquee\Later;
+use ErnestDefoe\Marquee\Media;
+use ErnestDefoe\Marquee\MediaRepository;
+use ErnestDefoe\Marquee\Settings;
+use ErnestDefoe\Marquee\Source\IgdbGames;
+use ErnestDefoe\Marquee\Translation\DeepL;
+use ErnestDefoe\Marquee\Wikimedia\Bridge;
 use Flarum\Http\UrlGenerator;
 use Flarum\Testing\integration\TestCase;
 use GuzzleHttp\Client;
@@ -347,7 +347,7 @@ class WikipediaTest extends TestCase
         $this->assertNull($media->describe_at);
 
         // The card's flag for "no description in this language" goes with it.
-        $untranslated = \Closure::bind(fn (Media $m) => self::untranslated($m), null, \Ernestdefoe\Marquee\Api\MediaResource::class);
+        $untranslated = \Closure::bind(fn (Media $m) => self::untranslated($m), null, \ErnestDefoe\Marquee\Api\MediaResource::class);
         $this->assertSame([], $untranslated($media));
         $english = (new Media())->forceFill(['kind' => 'game', 'data' => ['overview' => self::ENGLISH]]);
         $this->assertSame(['untranslated' => ['have' => 'en', 'want' => 'fr']], $untranslated($english));

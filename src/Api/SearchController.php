@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Api;
+namespace ErnestDefoe\Marquee\Api;
 
-use Ernestdefoe\Marquee\Source\DataLanguage;
-use Ernestdefoe\Marquee\Source\Outage;
-use Ernestdefoe\Marquee\Source\SourceException;
-use Ernestdefoe\Marquee\Source\Sources;
+use ErnestDefoe\Marquee\Source\DataLanguage;
+use ErnestDefoe\Marquee\Source\Outage;
+use ErnestDefoe\Marquee\Source\SourceException;
+use ErnestDefoe\Marquee\Source\Sources;
 use Flarum\Http\RequestUtil;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Support\Arr;

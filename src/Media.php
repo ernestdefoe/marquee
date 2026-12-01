@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee;
+namespace ErnestDefoe\Marquee;
 
 use Flarum\Database\AbstractModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;

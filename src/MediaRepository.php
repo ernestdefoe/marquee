@@ -1,14 +1,14 @@
 <?php
 
-namespace Ernestdefoe\Marquee;
+namespace ErnestDefoe\Marquee;
 
 use Carbon\Carbon;
-use Ernestdefoe\Marquee\Source\Outage;
-use Ernestdefoe\Marquee\Source\SeasonSource;
-use Ernestdefoe\Marquee\Source\SourceException;
-use Ernestdefoe\Marquee\Source\Sources;
-use Ernestdefoe\Marquee\Translation\Translator;
-use Ernestdefoe\Marquee\Translation\WikipediaOverview;
+use ErnestDefoe\Marquee\Source\Outage;
+use ErnestDefoe\Marquee\Source\SeasonSource;
+use ErnestDefoe\Marquee\Source\SourceException;
+use ErnestDefoe\Marquee\Source\Sources;
+use ErnestDefoe\Marquee\Translation\Translator;
+use ErnestDefoe\Marquee\Translation\WikipediaOverview;
 use Flarum\Discussion\Discussion;
 use Illuminate\Database\UniqueConstraintViolationException;
 

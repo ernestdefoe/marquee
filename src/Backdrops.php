@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee;
+namespace ErnestDefoe\Marquee;
 
 use Illuminate\Contracts\Filesystem\Cloud;
 use Illuminate\Contracts\Filesystem\Factory;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Marquee\Translation;
+namespace ErnestDefoe\Marquee\Translation;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
