@@ -1531,7 +1531,20 @@
   --mq-strong: var(--heading-color, var(--mq-ink));
   --mq-base: var(--body-bg);
   --mq-deep: ~"color-mix(in srgb, var(--mq-strong) 5%, transparent)";
+  // Muted text fades less than on the default card, so it keeps 4.5:1 over the
+  // theme's own colours and the see-through image (Duskline's dark mode was
+  // 4.2:1). Light mode fades it less again, below.
+  --mq-muted: 0.85;
   background: transparent !important;
+
+  :is(.MarqueeHero-meta, .MarqueeHero-scoreLabel, .MarqueeHero-tagline, .MarqueeHero-credits dt, .MarqueeHero-cast span, .MarqueeHero-attribution, .MarqueeHero-headline, .MarqueeHero-seriesItem small, .MarqueeHero-sectionTitle, .MarqueeHero-ttb dt, .MarqueeHero-fans, .MarqueeSeasons-season small, .MarqueeSeasons-episode em, .MarqueeSeasons-episode small, .MarqueeSeasons-overview, .MarqueeSeasons-failed, .MarqueeTracks em, .MarqueeTracks time, .MarqueeTracks small) {
+    opacity: var(--mq-muted);
+  }
+
+  .MarqueeHero-meta li + li::before,
+  .MarqueeHero-overview--missing > p:first-child {
+    opacity: 1;
+  }
 
   .MarqueeHero-backdrop {
     -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 40%);
@@ -1564,24 +1577,16 @@
 // them in dark mode. The floor follows the text: a set step lighter than the
 // card's text colour (OKLCH), so a lighter text such as Duskline's gets a
 // lighter floor. The lift stays behind the text: --mq-lift, a soft-edged mask
-// around its rows, is measured on the card (utils/textBand.js); until it is,
-// all of the image is lifted. Muted text fades less than in dark mode: a faded
-// dark text lets the image show through it. Every text box keeps at least
+// around its rows, is measured on the card once its image is drawn
+// (utils/textBand.js); until then nothing is lifted. Muted text fades less than in dark mode (0.9): a
+// faded dark text lets the image show through it. Every text box keeps at least
 // 4.5:1 over bright, busy art. Dark mode keeps the even wash above.
 html:not([data-theme^="dark"]) .Hero.DiscussionHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero--theme {
   --mq-floor: ~"color-mix(in srgb, var(--mq-base) 72%, var(--mq-ink))";
+  --mq-muted: 0.9;
 
   @supports (color: oklch(from red l c h)) {
     --mq-floor: ~"oklch(from var(--mq-ink) max(calc(l + 0.47), 0.7) calc(c * 0.3) h)";
-  }
-
-  :is(.MarqueeHero-meta, .MarqueeHero-scoreLabel, .MarqueeHero-tagline, .MarqueeHero-credits dt, .MarqueeHero-cast span, .MarqueeHero-attribution, .MarqueeHero-headline, .MarqueeHero-seriesItem small, .MarqueeHero-sectionTitle, .MarqueeHero-ttb dt, .MarqueeHero-fans, .MarqueeSeasons-season small, .MarqueeSeasons-episode em, .MarqueeSeasons-episode small, .MarqueeSeasons-overview, .MarqueeSeasons-failed, .MarqueeTracks em, .MarqueeTracks time, .MarqueeTracks small) {
-    opacity: 0.9;
-  }
-
-  .MarqueeHero-meta li + li::before,
-  .MarqueeHero-overview--missing > p:first-child {
-    opacity: 1;
   }
 
   .MarqueeHero-backdrop {
@@ -1590,8 +1595,8 @@ html:not([data-theme^="dark"]) .Hero.DiscussionHero.MarqueeHero.MarqueeHero.Marq
     &::after {
       background: var(--mq-floor);
       mix-blend-mode: lighten;
-      -webkit-mask-image: var(--mq-lift, none);
-      mask-image: var(--mq-lift, none);
+      -webkit-mask-image: var(--mq-lift, linear-gradient(transparent, transparent));
+      mask-image: var(--mq-lift, linear-gradient(transparent, transparent));
       -webkit-mask-size: 100% 100%;
       mask-size: 100% 100%;
     }

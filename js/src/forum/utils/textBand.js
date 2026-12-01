@@ -5,8 +5,10 @@
  * a rectangle from the card's left edge to its rightmost word; together,
  * padded and blurred, they make a soft-edged mask (--mq-lift on the image).
  * The padding is wide enough that every word sits where the mask is solid.
- * Without it (before the first measure) the CSS lifts the whole image, which
- * is safe.
+ * The mask is set only once the image is drawn: the lift has nothing to blend
+ * with over an image still loading, or one that failed, and would show as grey
+ * blocks behind the text. Until then there is no lift, and no image under the
+ * text either.
  */
 const BLUR = 14; // px, the mask's soft edge
 const PAD = 3 * BLUR; // the mask is solid this far around each word
@@ -58,5 +60,23 @@ export function measureTextBand(card) {
     `<filter id="b" filterUnits="userSpaceOnUse" x="${-edge}" y="${-edge}" width="${width + 2 * edge}" height="${height + 2 * edge}">` +
     `<feGaussianBlur stdDeviation="${BLUR}"/></filter><g filter="url(#b)">${rects}</g></svg>`;
 
-  backdrop.style.setProperty('--mq-lift', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  backdrop.marqueeLift = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  const src = /url\(["']?(.+?)["']?\)/.exec(backdrop.style.backgroundImage)?.[1];
+  if (src && backdrop.marqueeLiftSrc === src) {
+    backdrop.style.setProperty('--mq-lift', backdrop.marqueeLift);
+    return;
+  }
+
+  backdrop.style.removeProperty('--mq-lift');
+  if (!src) return;
+  const img = new Image();
+  img.src = src;
+  img.decode().then(
+    () => {
+      if (!backdrop.style.backgroundImage.includes(src)) return;
+      backdrop.marqueeLiftSrc = src;
+      backdrop.style.setProperty('--mq-lift', backdrop.marqueeLift);
+    },
+    () => backdrop.style.removeProperty('--mq-lift')
+  );
 }
