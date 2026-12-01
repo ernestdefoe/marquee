@@ -15,6 +15,9 @@
         "flarum/tags": "^2.0",
         "guzzlehttp/guzzle": "^7.0"
     },
+    "conflict": {
+        "ernestdefoe/shelf": "<1.1.4"
+    },
     "extra": {
         "flarum-extension": {
             "title": "Marquee",
