@@ -502,19 +502,35 @@ export default class MediaHero extends Component {
           'MarqueeHero--imageColor': !!color && !!backdrop,
           'MarqueeHero--light': !!color && !isDark(color),
           'MarqueeHero--theme': !color && clear,
+          'MarqueeHero--peek': !!backdrop && this.peek,
         })}
         style={color ? { '--marquee-bg': color } : undefined}
       >
         {backdrop ? <div className="MarqueeHero-backdrop" style={{ backgroundImage: `url(${backdrop})` }} /> : null}
-        {discussion.attribute('canMarqueeLink') ? (
-          <Button
-            className="Button Button--icon MarqueeHero-edit"
-            icon="fas fa-pen"
-            aria-label={text('link.edit_card')}
-            title={text('link.edit_card')}
-            onclick={() => app.modal.show(LinkModal, { discussion, media })}
-          />
-        ) : null}
+        <div className="MarqueeHero-tools">
+          {backdrop ? (
+            // Peek: the background image alone, without the text over it. A
+            // mouse shows it while over the button; a click, tap or key keeps
+            // it until pressed again (ClaudiusH, Discuss d/40077 #p267180).
+            <Button
+              className="Button Button--icon MarqueeHero-peek"
+              icon={this.peek ? 'fas fa-eye-slash' : 'fas fa-eye'}
+              aria-label={text('hero.peek')}
+              aria-pressed={this.peek ? 'true' : 'false'}
+              title={text('hero.peek')}
+              onclick={() => (this.peek = !this.peek)}
+            />
+          ) : null}
+          {discussion.attribute('canMarqueeLink') ? (
+            <Button
+              className="Button Button--icon MarqueeHero-edit"
+              icon="fas fa-pen"
+              aria-label={text('link.edit_card')}
+              title={text('link.edit_card')}
+              onclick={() => app.modal.show(LinkModal, { discussion, media })}
+            />
+          ) : null}
+        </div>
         <div className="container MarqueeHero-inner">
           {s.poster ? (
             <img className="MarqueeHero-poster" src={img(s.poster, 'w342')} alt="" fetchpriority="high" />

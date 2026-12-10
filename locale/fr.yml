@@ -143,6 +143,7 @@ ernestdefoe-marquee:
       details: Voir les détails
 
     hero:
+      peek: Afficher seulement l'image de fond
       series: Titres de cette discussion
       user_score: Note des utilisateurs TMDB
       season_score: Note de la saison sur TMDB

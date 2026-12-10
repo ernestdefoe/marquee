@@ -1579,12 +1579,18 @@ html:not([data-theme^="dark"]) .Hero.DiscussionHero.MarqueeHero.MarqueeHero.Marq
   --mq-muted: 0.9;
 }
 
-// Edit this card: the linked title, its related titles and its background.
-.MarqueeHero-edit.Button {
+// The card's buttons, top right: peek at the background image, and edit this
+// card (the linked title, its related titles and its background).
+.MarqueeHero-tools {
   position: absolute;
   top: 12px;
   right: 12px;
   z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.MarqueeHero-tools .Button.Button--icon {
   width: 34px;
   height: 34px;
   padding: 0;
@@ -1594,10 +1600,62 @@ html:not([data-theme^="dark"]) .Hero.DiscussionHero.MarqueeHero.MarqueeHero.Marq
   opacity: 0.75;
 
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  &[aria-pressed='true'] {
     color: #fff;
     background: rgba(8, 10, 14, 0.7);
     opacity: 1;
+  }
+}
+
+// ---- Peek: the background image alone (ClaudiusH, Discuss d/40077 #p267180) --
+// The card's text, its shade and its fades step aside; the card keeps its size,
+// so nothing below it moves. Pressed (a click, a tap, Enter or Space) it stays
+// until pressed again; with a mouse it also shows while the pointer is on the
+// button. Touch screens don't get the hover: a tap would leave it stuck.
+.Hero.DiscussionHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero {
+  .MarqueeHero-inner,
+  .MarqueeHero-backdrop::before,
+  .MarqueeHero-backdrop::after {
+    transition: opacity 0.2s ease, visibility 0.2s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .MarqueeHero-inner,
+    .MarqueeHero-backdrop::before,
+    .MarqueeHero-backdrop::after {
+      transition: none;
+    }
+  }
+}
+
+.peek() {
+  .MarqueeHero-inner {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  // A short soft edge where the image meets the card, instead of its long fades.
+  .MarqueeHero-backdrop {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%), linear-gradient(0deg, transparent, #000 6%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 6%), linear-gradient(0deg, transparent, #000 6%);
+    mask-composite: intersect;
+
+    &::before,
+    &::after {
+      opacity: 0;
+    }
+  }
+}
+
+.Hero.DiscussionHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero--peek {
+  .peek();
+}
+
+@media (hover: hover) {
+  .Hero.DiscussionHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero.MarqueeHero:has(.MarqueeHero-peek:hover) {
+    .peek();
   }
 }
 
