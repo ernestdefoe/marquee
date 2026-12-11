@@ -1,7 +1,5 @@
 import app from 'flarum/forum/app';
 import { extend, override } from 'flarum/common/extend';
-import Model from 'flarum/common/Model';
-import Discussion from 'flarum/common/models/Discussion';
 import DiscussionHero from 'flarum/forum/components/DiscussionHero';
 import DiscussionListItem from 'flarum/forum/components/DiscussionListItem';
 import DiscussionListState from 'flarum/forum/states/DiscussionListState';
@@ -9,7 +7,6 @@ import Link from 'flarum/common/components/Link';
 import Button from 'flarum/common/components/Button';
 import DiscussionControls from 'flarum/forum/utils/DiscussionControls';
 import LinkModal from './components/LinkModal';
-import Media from './models';
 import MediaHero from './components/MediaHero';
 import TitlePicker from './components/TitlePicker';
 import TitleDock from './components/TitleDock';
@@ -26,16 +23,6 @@ import './utils/posterUrl';
 const shownTitle = new Map();
 
 app.initializers.add('ernestdefoe-marquee', () => {
-  app.store.models['marquee-media'] = Media;
-
-  Object.assign(Discussion.prototype, {
-    marqueeMedia: Model.hasOne('marqueeMedia'),
-    marqueeSeason: Model.attribute('marqueeSeason'),
-    marqueeEpisode: Model.attribute('marqueeEpisode'),
-    marqueeSeasonData: Model.attribute('marqueeSeasonData'),
-    marqueeRelatedMedia: Model.hasMany('marqueeRelatedMedia'),
-  });
-
   // The composer is a lazy chunk in Flarum 2, so extend it by module path.
   // The tag comes first: it decides whether the title field searches a source.
   extend('flarum/forum/components/DiscussionComposer', 'oncreate', function () {
