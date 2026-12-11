@@ -16,6 +16,12 @@ use Symfony\Component\Console\Input\InputOption;
  */
 class DescribeCommand extends AbstractCommand
 {
+    public function __construct(
+        private readonly MediaRepository $media,
+    ) {
+        parent::__construct();
+    }
+
     protected function configure(): void
     {
         $this->setName('marquee:describe')
@@ -25,7 +31,7 @@ class DescribeCommand extends AbstractCommand
 
     protected function fire(): int
     {
-        $media = resolve(MediaRepository::class);
+        $media = $this->media;
         $count = 0;
 
         Media::query()

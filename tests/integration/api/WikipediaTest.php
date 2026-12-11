@@ -333,13 +333,13 @@ class WikipediaTest extends TestCase
 
         // Not due yet: the daily run asks nobody.
         $this->repository([]);
-        (new DescribeCommand())->run(new \Symfony\Component\Console\Input\ArrayInput([]), new \Symfony\Component\Console\Output\NullOutput());
+        $this->app()->getContainer()->make(DescribeCommand::class)->run(new \Symfony\Component\Console\Input\ArrayInput([]), new \Symfony\Component\Console\Output\NullOutput());
         $this->assertCount(0, $this->sent);
 
         // A day later the article exists. The item is known: sitelink + summary, IGDB is never asked.
         Media::query()->update(['describe_at' => Carbon::now()->subMinute()]);
         $this->repository([$this->json(self::SITELINK), $this->json(self::SUMMARY)], ['title' => 'IGDB was asked']);
-        (new DescribeCommand())->run(new \Symfony\Component\Console\Input\ArrayInput([]), new \Symfony\Component\Console\Output\NullOutput());
+        $this->app()->getContainer()->make(DescribeCommand::class)->run(new \Symfony\Component\Console\Input\ArrayInput([]), new \Symfony\Component\Console\Output\NullOutput());
         $this->assertCount(2, $this->sent);
         $media = Media::query()->first();
         $this->assertSame('Hollow Knight', $media->title);
@@ -347,7 +347,8 @@ class WikipediaTest extends TestCase
         $this->assertNull($media->describe_at);
 
         // The card's flag for "no description in this language" goes with it.
-        $untranslated = \Closure::bind(fn (Media $m) => self::untranslated($m), null, \ErnestDefoe\Marquee\Api\MediaResource::class);
+        $resource = $this->app()->getContainer()->make(\ErnestDefoe\Marquee\Api\MediaResource::class);
+        $untranslated = \Closure::bind(fn (Media $m) => $this->untranslated($m), $resource, \ErnestDefoe\Marquee\Api\MediaResource::class);
         $this->assertSame([], $untranslated($media));
         $english = (new Media())->forceFill(['kind' => 'game', 'data' => ['overview' => self::ENGLISH]]);
         $this->assertSame(['untranslated' => ['have' => 'en', 'want' => 'fr']], $untranslated($english));
