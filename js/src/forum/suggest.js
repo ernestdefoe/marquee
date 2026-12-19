@@ -3,6 +3,7 @@ import classList from 'flarum/common/utils/classList';
 import { text, img, pad, date, runtime } from './util';
 import { loadSeason } from './api';
 import { showFor } from './refs';
+import { isRtl } from '../common/kit/rtl';
 
 // "S2", "s02e", "S2E1"… right before the cursor, at the start of a word.
 const TYPED = /(?:^|[\s(["'])([Ss](\d{1,2})(?:[Ee](\d{0,3}))?)$/;
@@ -77,7 +78,9 @@ export function attachSuggest(editor) {
     const menu = container.firstChild;
     const parent = container.offsetParent || container.parentNode;
     const top = caret.top + 18 + menu.offsetHeight > parent.clientHeight ? caret.top - menu.offsetHeight - 6 : caret.top + 18;
-    menu.style.left = `${Math.max(0, Math.min(caret.left, parent.clientWidth - menu.offsetWidth))}px`;
+    // Right to left, the menu opens toward the left of the caret.
+    const x = isRtl(container) ? caret.left - menu.offsetWidth : caret.left;
+    menu.style.left = `${Math.max(0, Math.min(x, parent.clientWidth - menu.offsetWidth))}px`;
     menu.style.top = `${top}px`;
   };
 

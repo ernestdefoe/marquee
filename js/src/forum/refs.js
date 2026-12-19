@@ -2,6 +2,7 @@ import app from 'flarum/forum/app';
 import EpisodeModal from './components/EpisodeModal';
 import { text, img, pad, date, linkFor, pickFromMedia, showScores } from './util';
 import { loadSeason } from './api';
+import { isRtl } from '../common/kit/rtl';
 
 /** A season a chip asked the header's season browser to open. */
 export const seasonRequest = { number: null };
@@ -79,7 +80,9 @@ function preview(el, link, season, episode) {
     if (!popover.isConnected) document.body.appendChild(popover);
     m.render(popover, html);
     const r = el.getBoundingClientRect();
-    popover.style.left = `${Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 288))}px`;
+    // Under the link's start edge: its right edge on a right-to-left forum (the popover is 280px wide).
+    const x = isRtl(el) ? r.right - 280 : r.left;
+    popover.style.left = `${Math.max(8, Math.min(window.scrollX + x, window.scrollX + document.documentElement.clientWidth - 288))}px`;
     popover.style.top = `${window.scrollY + r.bottom + 8}px`;
     popover.hidden = false;
   };
