@@ -1300,6 +1300,10 @@
 .MarqueeSuggest.Dropdown-menu {
   display: block;
   position: absolute;
+  // rtl: physical. Core's inset-inline-start: 0 is right: 0 in a right-to-left
+  // forum, and with a width and the left set from the caret, CSS then ignores
+  // the left: the menu would sit at the right edge, wherever the caret is.
+  right: auto;
   width: 320px;
   max-height: 300px;
   overflow-y: auto;
